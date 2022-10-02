@@ -88,6 +88,7 @@ M-200i: DT1 0x10 0x61000000 01 00 00 00 7f
 | `10100100` | (3_n_ bytes) | M-200i -> iPad | Each 3-byte consists a pair of a key and a value of the level indicator. Since the 7th bit of the data is always 0, there are 21 bits. Upper 8-bit is suspected to indicate the key. Lower 13-bit is suspected to indicate the value.
 
 | Code in MIDI | Channel |
+| --- | --- |
 | `0A0000` | Oscilator, monitor |
 
 | Code in MIDI | Digit | Level |
