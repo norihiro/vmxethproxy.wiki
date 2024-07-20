@@ -21,11 +21,18 @@ Once TCP socket is established, the socket sends messages consisting of multiple
 | Byte sequence | Purpose |
 | --- | --- |
 | `00h 00h 00h 00h` | Heartbeat message that is sent every 1 second from each side. |
-| `02h 00h ss ss 00h 00h 00h 00h` | Start of MIDI sequence. Big-endian 2-byte `ss ss` is a length that follows after `ss ss`. |
+| `02h 00h ss ss 00h 00h 00h 00h ...` | MIDI packet. Big-endian 2-byte `ss ss` is a length that follows after `ss ss`. `...` is the payload. |
+
+The payload of the MIDI packet has the format as below.
+
+| Byte sequence | Description |
+| --- | --- |
 | `x4h mm mm mm` | MIDI sequence followed by more MIDI sequence. 3-byte `mm mm mm` is the MIDI data. `x` is unknown auxiliary data. The auxiliary data is identical in one MIDI sequence. |
 | `x5h mm 00h 00h` | Last 1-byte of MIDI sequence. `x` is unknown auxiliary data. |
 | `x6h mm mm 00h` | Last 2-byte of MIDI sequence. `x` is unknown auxiliary data. |
 | `x7h mm mm mm` | Last 3-byte of MIDI sequence. `x` is unknown auxiliary data. |
+
+The payload format looks same as USB-MIDI event packet described in [USB Device Class Definition for MIDI Devices](https://www.usb.org/sites/default/files/midi10.pdf).
 
 ## MIDI data
 
