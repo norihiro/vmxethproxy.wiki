@@ -96,6 +96,7 @@ EOF
 ### Open the page with a browser
 
 Open a URL `http://192.0.2.4:7681/mobile/`.
+(You need to adjust your IP address.)
 
 Note: It might be better to set static IP address.
 
@@ -113,4 +114,17 @@ for ((i=1; i<=4; i++)); do
 	awk '!/option id=.bus_select_/ || /Mtx '"$i"'/' < index.html > mtx$i.html
 done
 awk '!/option id=.bus_select_/ || /Main/' < index.html > main.html
+```
+
+Then, you can access a URL such as `http://192.0.2.4:7681/mobile/aux1.html` for the per-bus control page.
+
+### Read-only root filesystem
+
+Once all the configuration was done,
+to avoid data corruption by an unclean shutdown while saving a file,
+I recommend to set the root filesystem as read-only.
+
+```sh
+sudo raspi-config nonint enable_overlayfs
+sudo shutdown -r now
 ```
