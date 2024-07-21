@@ -3,11 +3,27 @@
 This article describes steps to setup vmxethproxy on Raspberry Pi that connects to M-200i.
 
 What you can get
-- Control M-200i from web browser including from mobile devices such as Android and iPhone.
+- Control M-200i from mobile devices such as Android and iPhone.
+  - Currently the channel faders, the send faders, and mute for each channel can be controlled.
 
-Assumption
+```mermaid
+graph LR;
+	mixer[M-200i]
+	vmxethproxy["`vmxethproxy
+	(this program)`"]
+	iPhone
+	Android
+	other["and other devices..."]
+	mixer <-->|MIDI| vmxethproxy
+	vmxethproxy <-->|"http+ws"| iPhone
+	vmxethproxy <-->|"http+ws"| Android
+	vmxethproxy <-->|"http+ws"| other
+```
+
+## Requirements
+
 - You have a Raspberry Pi device connected to M-200i through MIDI (or USB-MIDI).
-- You need to trust your network. Anyone on the network can control all the features of M-200i.
+- You need to have a secure LAN. Anyone on the network can control all the features of M-200i.
 - The mobile devices are connected on the same network.
 
 ## Steps
